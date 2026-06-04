@@ -1,0 +1,277 @@
+/**
+ * auth.css — Pages Login / Registrazione / Password dimenticata
+ */
+.auth-page {
+  min-height: calc(100vh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-bg-secondary) 0%, var(--color-white) 100%);
+  padding: var(--space-12) var(--container-pad);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-white);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: fadeInUp 0.5s var(--ease-out);
+}
+
+/* Header card */
+.auth-card__header {
+  background: var(--gradient-dark);
+  padding: var(--space-8) var(--space-8) var(--space-6);
+  text-align: center;
+}
+.auth-card__logo {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  margin: 0 auto var(--space-4);
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(192,57,43,0.4));
+}
+.auth-card__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-black);
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+.auth-card__subtitle {
+  font-size: var(--text-sm);
+  color: rgba(255,255,255,0.6);
+}
+
+/* Body */
+.auth-card__body { padding: var(--space-8); }
+
+/* Tabs login/registrazione */
+.auth-tabs {
+  display: flex;
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-full);
+  padding: 4px;
+  margin-bottom: var(--space-7);
+}
+.auth-tab {
+  flex: 1;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  border: none;
+  background: none;
+}
+.auth-tab.active {
+  background: var(--color-white);
+  color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Form panels */
+.auth-panel { display: none; }
+.auth-panel.active { display: block; }
+
+/* Input password con occhio */
+.auth-input-wrap {
+  position: relative;
+}
+.auth-input-wrap .form-control {
+  padding-right: var(--space-12);
+}
+.auth-eye {
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+  transition: color var(--transition-fast);
+  padding: 0;
+  line-height: 1;
+}
+.auth-eye:hover { color: var(--color-primary); }
+
+/* Forza password */
+.password-strength {
+  margin-top: var(--space-2);
+  height: 4px;
+  border-radius: var(--radius-full);
+  background: var(--color-gray-200);
+  overflow: hidden;
+}
+.password-strength__bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-base), background var(--transition-base);
+  width: 0%;
+}
+.password-strength__bar.weak   { background: var(--color-danger); width: 33%; }
+.password-strength__bar.medium { background: var(--color-warning); width: 66%; }
+.password-strength__bar.strong { background: var(--color-success); width: 100%; }
+.password-strength__label {
+  font-size: 11px;
+  margin-top: 4px;
+  color: var(--color-text-muted);
+}
+
+/* Divider "oppure" */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-5) 0;
+  color: var(--color-text-light);
+  font-size: var(--text-xs);
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--color-border);
+}
+
+/* Social login */
+.auth-social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.auth-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  height: var(--btn-height-md);
+  border: 1.5px solid var(--color-border-dark);
+  border-radius: var(--btn-radius);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--color-text-primary);
+  background: var(--color-white);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+.auth-social-btn:hover { border-color: var(--color-gray-400); background: var(--color-bg-secondary); }
+
+/* Link dimenticato */
+.auth-forgot {
+  text-align: right;
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+.auth-forgot a {
+  font-size: var(--text-xs);
+  color: var(--color-primary);
+  font-weight: var(--font-semibold);
+}
+.auth-forgot a:hover { text-decoration: underline; }
+
+/* Footer card */
+.auth-card__footer {
+  padding: var(--space-5) var(--space-8);
+  background: var(--color-bg-secondary);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.auth-card__footer a { color: var(--color-primary); font-weight: var(--font-semibold); }
+
+/* Alert errore/successo */
+.auth-alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-5);
+  display: none;
+}
+.auth-alert.show { display: flex; align-items: center; gap: var(--space-2); }
+.auth-alert--error   { background: var(--color-danger-bg); color: var(--color-danger); border: 1px solid var(--color-danger-border); }
+.auth-alert--success { background: var(--color-success-bg); color: var(--color-success); border: 1px solid var(--color-success-border); }
+.auth-alert--info    { background: var(--color-info-bg); color: var(--color-info); border: 1px solid var(--color-info-border); }
+
+/* Loading spinner nel bottone */
+.btn-loading { position: relative; pointer-events: none; opacity: 0.8; }
+.btn-loading::after {
+  content: '';
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  position: absolute;
+  right: var(--space-4);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Checkbox accettazione termini */
+.auth-terms {
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+.auth-terms a { color: var(--color-primary); }
+
+/* Pagina reset password */
+.auth-success-icon {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 480px) {
+  .auth-card { border-radius: var(--radius-xl); margin: 0; }
+  .auth-card__body { padding: var(--space-6); }
+  .auth-card__header { padding: var(--space-6); }
+}
+
+/* ============================================================
+   OTP DIGIT INPUT (modale verifica email)
+   ============================================================ */
+
+.otp-digit {
+  width: 46px;
+  height: 54px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  caret-color: transparent;
+}
+
+.otp-digit:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.15);
+  background: var(--color-white);
+}
+
+.otp-digit.error {
+  border-color: var(--color-danger);
+  background: rgba(220, 38, 38, 0.05);
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}

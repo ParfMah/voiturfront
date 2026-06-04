@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a252f"/>
+      <stop offset="100%" style="stop-color:#2c3e50"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="url(#bg)"/>
+  <circle cx="32" cy="32" r="31" fill="none" stroke="#D4A017" stroke-width="2"/>
+  <text x="32" y="30" text-anchor="middle" dominant-baseline="middle"
+        font-family="Arial Black, sans-serif" font-weight="900"
+        font-size="16" fill="white" letter-spacing="1">HAX</text>
+  <rect x="12" y="35" width="40" height="1.5" rx="0.75" fill="#D4A017"/>
+  <text x="32" y="43" text-anchor="middle" dominant-baseline="middle"
+        font-family="Arial, sans-serif" font-weight="700"
+        font-size="8" fill="#D4A017" letter-spacing="3">ISA</text>
+</svg>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Verifica il tuo account Hax-ISA con il codice ricevuto per email."/>
+  <title>Verifica Email — Hax-ISA</title>
+  <link rel="stylesheet" href="../css/reset.css"/>
+  <link rel="stylesheet" href="../css/variables.css"/>
+  <link rel="stylesheet" href="../css/global.css"/>
+  <link rel="stylesheet" href="../css/navbar.css"/>
+  <link rel="stylesheet" href="../css/auth.css"/>
+  <link rel="stylesheet" href="../css/footer.css"/>
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml"/>
+</head>
+<body data-page="verify-email">
+  <header id="main-header" class="header">
+    <nav id="main-nav" class="navbar" role="navigation"></nav>
+  </header>
+
+  <main id="main-content">
+    <div class="auth-page">
+      <div class="auth-card">
+        <div class="auth-card__header">
+          <img src="../assets/icons/logo-round.svg" alt="Hax-ISA" class="auth-card__logo"
+               onerror="this.style.display='none'"/>
+          <h1 class="auth-card__title">Verifica il tuo Account</h1>
+          <p class="auth-card__subtitle" id="page-subtitle">
+            Inserisci il codice a 6 cifre inviato alla tua email.
+          </p>
+        </div>
+
+        <div class="auth-card__body">
+
+          <!-- Pannello OTP -->
+          <div id="panel-otp">
+            <div id="otp-email-info" style="text-align:center;margin-bottom:var(--space-6);
+              padding:var(--space-4);background:var(--color-bg-secondary);
+              border-radius:var(--radius-lg);font-size:var(--text-sm);
+              color:var(--color-text-secondary)">
+              📧 Codice inviato a <strong id="email-display">—</strong>
+            </div>
+
+            <!-- Input 6 digit OTP -->
+            <div style="display:flex;justify-content:center;gap:var(--space-2);margin-bottom:var(--space-6)">
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-0"
+                class="otp-digit" oninput="VPage._input(this,0)" onkeydown="VPage._keydown(event,0)"
+                onpaste="VPage._paste(event)" onfocus="this.select()" autocomplete="one-time-code"/>
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-1"
+                class="otp-digit" oninput="VPage._input(this,1)" onkeydown="VPage._keydown(event,1)"/>
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-2"
+                class="otp-digit" oninput="VPage._input(this,2)" onkeydown="VPage._keydown(event,2)"/>
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-3"
+                class="otp-digit" oninput="VPage._input(this,3)" onkeydown="VPage._keydown(event,3)"/>
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-4"
+                class="otp-digit" oninput="VPage._input(this,4)" onkeydown="VPage._keydown(event,4)"/>
+              <input type="text" inputmode="numeric" maxlength="1" id="otp-5"
+                class="otp-digit" oninput="VPage._input(this,5)" onkeydown="VPage._keydown(event,5)"/>
+            </div>
+
+            <div id="otp-error" style="display:none;text-align:center;color:var(--color-danger);
+              font-size:var(--text-sm);margin-bottom:var(--space-4)">
+              ⚠️ Codice non valido o scaduto.
+            </div>
+
+            <button class="btn btn--primary btn--full" id="btn-verify" onclick="VPage.verify()">
+              ✅ Verifica Account
+            </button>
+
+            <p style="text-align:center;margin-top:var(--space-5);font-size:var(--text-sm);
+              color:var(--color-text-muted)">
+              Il codice è valido per <strong>15 minuti</strong>.<br/>
+              Non l'hai ricevuto?
+              <button id="btn-resend" onclick="VPage.resend()"
+                style="background:none;border:none;color:var(--color-primary);
+                font-weight:600;cursor:pointer;font-size:inherit;padding:0">
+                Reinvia codice
+              </button>
+              <span id="resend-cooldown" style="display:none;color:var(--color-text-muted)">
+                (riprova tra <span id="countdown">60</span>s)
+              </span>
+            </p>
+          </div>
+
+          <!-- Pannello successo -->
+          <div id="panel-success" style="display:none;text-align:center;padding:var(--space-4) 0">
+            <div style="font-size:3rem;margin-bottom:var(--space-4)">✅</div>
+            <h2 style="font-size:var(--text-xl);font-weight:var(--font-bold);
+              margin-bottom:var(--space-3);color:var(--color-success)">Email Verificata!</h2>
+            <p style="color:var(--color-text-secondary);margin-bottom:var(--space-6)">
+              Il tuo account è ora attivo. Puoi accedere con le tue credenziali.
+            </p>
+            <a href="login.html?verified=1" class="btn btn--primary btn--lg">
+              🔑 Accedi al tuo account
+            </a>
+          </div>
+
+          <!-- Pannello email non specificata -->
+          <div id="panel-no-email" style="display:none;text-align:center;padding:var(--space-4) 0">
+            <div style="font-size:3rem;margin-bottom:var(--space-4)">📧</div>
+            <h2 style="font-size:var(--text-xl);font-weight:var(--font-bold);margin-bottom:var(--space-3)">
+              Email Mancante
+            </h2>
+            <p style="color:var(--color-text-secondary);margin-bottom:var(--space-4)">
+              Inserisci la tua email per ricevere un nuovo codice di verifica.
+            </p>
+            <input type="email" id="manual-email" class="form-control"
+              placeholder="La tua email" style="margin-bottom:var(--space-4)"/>
+            <button class="btn btn--primary btn--full" onclick="VPage.requestByEmail()">
+              📧 Invia codice
+            </button>
+          </div>
+
+        </div>
+
+        <div class="auth-card__footer">
+          <a href="login.html">← Torna al Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="main-footer" class="footer" role="contentinfo"></footer>
+
+  <style>
+    .otp-digit {
+      width: 44px; height: 52px;
+      text-align: center; font-size: 22px; font-weight: 700;
+      border: 2px solid var(--color-border); border-radius: var(--radius-md);
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      background: var(--color-bg-secondary); color: var(--color-text-primary);
+    }
+    .otp-digit:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(192,57,43,0.15); }
+    .otp-digit.error { border-color: var(--color-danger); background: rgba(220,38,38,0.05); }
+  </style>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/api.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/loader.js"></script>
+
+  <script>
+  'use strict';
+  const VPage = (() => {
+    let _email = '';
+    let _cooldownTimer = null;
+
+    function _getCode() {
+      return [0,1,2,3,4,5].map(i => document.getElementById('otp-' + i)?.value || '').join('');
+    }
+
+    function _input(el, idx) {
+      el.value = el.value.replace(/[^0-9]/g, '');
+      el.classList.remove('error');
+      if (el.value && idx < 5) document.getElementById('otp-' + (idx + 1))?.focus();
+      if (_getCode().length === 6) setTimeout(verify, 200);
+    }
+
+    function _keydown(e, idx) {
+      if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+        document.getElementById('otp-' + (idx - 1))?.focus();
+      }
+    }
+
+    function _paste(e) {
+      e.preventDefault();
+      const text = (e.clipboardData || window.clipboardData).getData('text')
+                     .replace(/[^0-9]/g, '').slice(0, 6);
+      text.split('').forEach((ch, i) => {
+        const el = document.getElementById('otp-' + i);
+        if (el) el.value = ch;
+      });
+      if (text.length === 6) setTimeout(verify, 200);
+    }
+
+    async function verify() {
+      const code = _getCode();
+      if (code.length < 6 || !_email) return;
+
+      const btn = document.getElementById('btn-verify');
+      if (btn) { btn.disabled = true; btn.textContent = 'Verifica in corso...'; }
+
+      try {
+        await API.post('/auth/verify-email', { otp: code, email: _email });
+        document.getElementById('panel-otp').style.display = 'none';
+        document.getElementById('panel-success').style.display = 'block';
+        setTimeout(() => { window.location.href = 'login.html?verified=1'; }, 3000);
+      } catch (err) {
+        document.getElementById('otp-error').style.display = 'block';
+        [0,1,2,3,4,5].forEach(i => {
+          const el = document.getElementById('otp-' + i);
+          if (el) { el.value = ''; el.classList.add('error'); }
+        });
+        document.getElementById('otp-0')?.focus();
+        if (btn) { btn.disabled = false; btn.textContent = '✅ Verifica Account'; }
+      }
+    }
+
+    function startCooldown() {
+      const resendBtn   = document.getElementById('btn-resend');
+      const cooldownEl  = document.getElementById('resend-cooldown');
+      const countdownEl = document.getElementById('countdown');
+      if (!resendBtn || !cooldownEl) return;
+
+      resendBtn.style.display = 'none';
+      cooldownEl.style.display = 'inline';
+      let secs = 60;
+      if (_cooldownTimer) clearInterval(_cooldownTimer);
+      _cooldownTimer = setInterval(() => {
+        secs--;
+        if (countdownEl) countdownEl.textContent = secs;
+        if (secs <= 0) {
+          clearInterval(_cooldownTimer);
+          resendBtn.style.display = 'inline';
+          cooldownEl.style.display = 'none';
+        }
+      }, 1000);
+    }
+
+    async function resend() {
+      if (!_email) return;
+      try {
+        await API.post('/auth/resend-verification', { email: _email });
+        document.getElementById('otp-error').style.display = 'none';
+        [0,1,2,3,4,5].forEach(i => {
+          const el = document.getElementById('otp-' + i);
+          if (el) { el.value = ''; el.classList.remove('error'); }
+        });
+        document.getElementById('otp-0')?.focus();
+        if (window.ToastComponent) ToastComponent.show('Nuovo codice inviato! Controlla la tua email.', 'success');
+        startCooldown();
+      } catch (e) {
+        if (window.ToastComponent) ToastComponent.show('Errore. Riprova.', 'error');
+      }
+    }
+
+    async function requestByEmail() {
+      const email = document.getElementById('manual-email')?.value?.trim();
+      if (!email) return;
+      _email = email;
+      try {
+        await API.post('/auth/resend-verification', { email });
+        document.getElementById('panel-no-email').style.display = 'none';
+        document.getElementById('panel-otp').style.display = 'block';
+        document.getElementById('email-display').textContent = email;
+        document.getElementById('otp-0')?.focus();
+        startCooldown();
+      } catch(e) {
+        if (window.ToastComponent) ToastComponent.show('Errore. Riprova.', 'error');
+      }
+    }
+
+    function init() {
+      const params = new URLSearchParams(window.location.search);
+      _email = params.get('email') || '';
+
+      if (_email) {
+        document.getElementById('email-display').textContent = _email;
+        document.getElementById('panel-otp').style.display = 'block';
+        document.getElementById('otp-0')?.focus();
+      } else {
+        document.getElementById('panel-otp').style.display = 'none';
+        document.getElementById('panel-no-email').style.display = 'block';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+    return { verify, resend, requestByEmail, _input, _keydown, _paste };
+  })();
+  window.VPage = VPage;
+  </script>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

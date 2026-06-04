@@ -1,0 +1,62 @@
+/**
+ * about.css — Correction complète et responsive
+ */
+
+/* 1. Le conteneur principal */
+.about-content-section {
+  padding: var(--space-20) 0 var(--space-24);
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden; /* Sécurité anti-débordement */
+}
+
+.about-content-section .container {
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+/* 2. Les classes pour la grille injectée par about.js */
+.about-grid-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-16);
+  align-items: start;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-6);
+  margin: var(--space-8) 0;
+}
+
+/* 3. Adaptation Mobile */
+@media (max-width: 768px) {
+  .about-content-section {
+    padding: var(--space-12) 0;
+  }
+
+  .about-grid-container {
+    grid-template-columns: 1fr; /* On empile les colonnes */
+    gap: var(--space-10);
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 colonnes sur mobile pour la lisibilité */
+  }
+  
+  /* Centrage esthétique pour mobile */
+  .section-title {
+    text-align: center;
+  }
+  
+  .about-grid-container .btn {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto;
+  }
+}

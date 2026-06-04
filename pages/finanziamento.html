@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Finanziamento auto con Hax-ISA — Tassi TAN dal 2% al 3,5%, risposta in 24 ore. Simula la tua rata mensile online senza impegno."/>
+  <title>Finanziamento — Hax-ISA</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/about.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <style>
+    .info-page { padding: 60px 0 100px; }
+    .info-page .container { max-width: 860px; }
+    .info-page h2 { font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-text-primary); margin: 40px 0 14px; padding-top: 10px; border-top: 2px solid var(--color-border); }
+    .info-page h2:first-of-type { border-top: none; margin-top: 0; }
+    .info-page h3 { font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--color-text-primary); margin: 24px 0 10px; }
+    .info-page p { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 14px; }
+    .info-page ul { padding-left: 22px; margin-bottom: 16px; }
+    .info-page ul li { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 6px; list-style: disc; }
+    .info-page ul li::marker { color: var(--color-primary); }
+    .info-page .highlight-box { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 18px 22px; margin: 20px 0; }
+    .info-page .highlight-box p { margin: 0; color: var(--color-text-primary); font-weight: var(--font-medium); }
+    .info-page .step-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+    .info-page .step-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 28px 22px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+    .info-page .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .info-page .step-card .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-primary); color: white; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .info-page .step-card .step-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .info-page .step-card h3 { font-size: var(--text-md); margin: 0 0 8px; }
+    .info-page .step-card p { font-size: var(--text-sm); margin: 0; }
+    .info-page .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+    .info-page .feature-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--color-bg-secondary); border-radius: var(--radius-lg); }
+    .info-page .feature-item .fi-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .info-page .feature-item h4 { font-size: var(--text-sm); font-weight: var(--font-bold); color: var(--color-text-primary); margin-bottom: 4px; }
+    .info-page .feature-item p { font-size: var(--text-sm); margin: 0; }
+    .info-page table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .info-page table th { background: var(--color-bg-secondary); padding: 12px 16px; text-align: left; font-size: var(--text-sm); font-weight: var(--font-semibold); border-bottom: 2px solid var(--color-border); }
+    .info-page table td { padding: 12px 16px; font-size: var(--text-sm); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-light); }
+    .info-page .cta-box { background: var(--gradient-dark); color: white; border-radius: var(--radius-2xl); padding: 40px; text-align: center; margin-top: 50px; }
+    .info-page .cta-box h3 { font-size: var(--text-2xl); font-weight: var(--font-bold); margin-bottom: 12px; color: white; }
+    .info-page .cta-box p { color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    @media(max-width:768px) { .info-page .step-grid { grid-template-columns: 1fr; } .info-page .feature-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-finanziamento" data-page="finanziamento">
+  <header id="main-header" class="header">
+    <nav id="main-nav" class="navbar" role="navigation" aria-label="Navigazione principale"></nav>
+  </header>
+  <main id="main-content">
+    <section class="page-banner page-banner--about" aria-label="Finanziamento">
+      <div class="page-banner__content">
+        <h1 class="page-banner__title">Finanziamento</h1>
+        <p class="page-banner__subtitle">Tassi competitivi, totale trasparenza, risposta in 24 ore</p>
+      </div>
+    </section>
+    <section class="info-page">
+      <div class="container">
+        <p>Con Hax-ISA puoi acquistare la tua auto a rate con condizioni vantaggiose. Il nostro simulatore online ti mostra immediatamente la rata mensile, gli interessi e il costo totale. Nessuna sorpresa.</p>
+    <h2>I Vantaggi del Finanziamento Hax-ISA</h2>
+    <div class="feature-grid">
+      <div class="feature-item"><div class="fi-icon">📉</div><div><h4>Tassi dal 2% al 3,5%</h4><p>TAN tra i più competitivi del mercato europeo, definito in base al tuo profilo.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">📅</div><div><h4>Da 12 a 84 Mesi</h4><p>Scegli la durata che si adatta al tuo budget. Più lunga la durata, più bassa la rata.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">⚡</div><div><h4>Risposta in 24 Ore</h4><p>La nostra finanziaria convenzionata fornisce risposta entro 24 ore lavorative dalla richiesta.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">💻</div><div><h4>100% Online</h4><p>Simula, richiedi e ottieni approvazione senza uscire di casa. Tutto digitale.</p></div></div>
+    </div>
+    <h2>Come Funziona il Finanziamento</h2>
+    <div class="step-grid">
+      <div class="step-card"><div class="step-num">1</div><h3>Simula la Rata</h3><p>Inserisci prezzo, acconto e durata. Il simulatore calcola in tempo reale la tua rata mensile.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Inserisci l'Acconto</h3><p>L'acconto minimo obbligatorio è il 10% del prezzo del veicolo. Maggiore è l'acconto, minori sono gli interessi.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Approvazione Rapida</h3><p>Invia la richiesta. Il nostro partner finanziario ti risponde entro 24 ore lavorative.</p></div>
+    </div>
+    <h2>Esempio di Finanziamento</h2>
+    <table>
+      <thead><tr><th>Prezzo Veicolo</th><th>Acconto</th><th>Importo Finanziato</th><th>Durata</th><th>TAN</th><th>Rata Mensile</th></tr></thead>
+      <tbody>
+        <tr><td>€ 25.000</td><td>€ 5.000 (20%)</td><td>€ 20.000</td><td>36 mesi</td><td>2,5%</td><td><strong>€ 577/mese</strong></td></tr>
+        <tr><td>€ 40.000</td><td>€ 8.000 (20%)</td><td>€ 32.000</td><td>48 mesi</td><td>2,5%</td><td><strong>€ 698/mese</strong></td></tr>
+        <tr><td>€ 60.000</td><td>€ 12.000 (20%)</td><td>€ 48.000</td><td>60 mesi</td><td>3,0%</td><td><strong>€ 862/mese</strong></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:var(--text-xs);color:var(--color-text-muted)">* Simulazione indicativa. Il TAEG effettivo sarà comunicato in fase di approvazione formale dalla finanziaria convenzionata.</p>
+    <div class="cta-box"><h3>Simula la tua Rata Adesso</h3><p>Calcola in tempo reale la rata mensile per qualsiasi veicolo del nostro catalogo.</p><a href="catalogue.html" class="btn btn--gold btn--lg">Scegli un Veicolo →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer id="main-footer" class="footer" role="contentinfo"></footer>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content"><div class="loader-logo">HAX-ISA</div><div class="loader-spinner"></div></div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/api.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/loader.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

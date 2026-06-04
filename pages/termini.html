@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Termini di Servizio Hax-ISA — Condizioni generali di utilizzo della piattaforma."/>
+  <title>Termini di Servizio — Hax-ISA</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/about.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <style>
+    .info-page { padding: 60px 0 100px; }
+    .info-page .container { max-width: 860px; }
+    .info-page h2 { font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-text-primary); margin: 40px 0 14px; padding-top: 10px; border-top: 2px solid var(--color-border); }
+    .info-page h2:first-of-type { border-top: none; margin-top: 0; }
+    .info-page h3 { font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--color-text-primary); margin: 24px 0 10px; }
+    .info-page p { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 14px; }
+    .info-page ul { padding-left: 22px; margin-bottom: 16px; }
+    .info-page ul li { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 6px; list-style: disc; }
+    .info-page ul li::marker { color: var(--color-primary); }
+    .info-page .highlight-box { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 18px 22px; margin: 20px 0; }
+    .info-page .highlight-box p { margin: 0; color: var(--color-text-primary); font-weight: var(--font-medium); }
+    .info-page .step-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+    .info-page .step-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 28px 22px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+    .info-page .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .info-page .step-card .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-primary); color: white; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .info-page .step-card .step-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .info-page .step-card h3 { font-size: var(--text-md); margin: 0 0 8px; }
+    .info-page .step-card p { font-size: var(--text-sm); margin: 0; }
+    .info-page .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+    .info-page .feature-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--color-bg-secondary); border-radius: var(--radius-lg); }
+    .info-page .feature-item .fi-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .info-page .feature-item h4 { font-size: var(--text-sm); font-weight: var(--font-bold); color: var(--color-text-primary); margin-bottom: 4px; }
+    .info-page .feature-item p { font-size: var(--text-sm); margin: 0; }
+    .info-page table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .info-page table th { background: var(--color-bg-secondary); padding: 12px 16px; text-align: left; font-size: var(--text-sm); font-weight: var(--font-semibold); border-bottom: 2px solid var(--color-border); }
+    .info-page table td { padding: 12px 16px; font-size: var(--text-sm); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-light); }
+    .info-page .cta-box { background: var(--gradient-dark); color: white; border-radius: var(--radius-2xl); padding: 40px; text-align: center; margin-top: 50px; }
+    .info-page .cta-box h3 { font-size: var(--text-2xl); font-weight: var(--font-bold); margin-bottom: 12px; color: white; }
+    .info-page .cta-box p { color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    @media(max-width:768px) { .info-page .step-grid { grid-template-columns: 1fr; } .info-page .feature-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-termini" data-page="termini">
+  <header id="main-header" class="header">
+    <nav id="main-nav" class="navbar" role="navigation" aria-label="Navigazione principale"></nav>
+  </header>
+  <main id="main-content">
+    <section class="page-banner page-banner--about" aria-label="Termini di Servizio">
+      <div class="page-banner__content">
+        <h1 class="page-banner__title">Termini di Servizio</h1>
+        <p class="page-banner__subtitle">Condizioni generali di utilizzo della piattaforma Hax-ISA</p>
+      </div>
+    </section>
+    <section class="info-page">
+      <div class="container">
+        <p><em>Ultimo aggiornamento: gennaio 2025. Versione 1.2</em></p>
+    <p>I presenti Termini di Servizio ("Termini") regolano l'utilizzo del sito www.hax-isa.it e dei servizi offerti da Hax-ISA S.r.l. ("Hax-ISA"). Utilizzando il sito, accetti integralmente i presenti Termini.</p>
+    <h2>1. Descrizione del Servizio</h2>
+    <p>Hax-ISA è una piattaforma di e-commerce specializzata nella vendita di veicoli nuovi e usati in Europa, con servizio di consegna a domicilio e possibilità di finanziamento rateale.</p>
+    <h2>2. Registrazione e Account</h2>
+    <p>Per completare un acquisto è necessario fornire dati personali veritieri e aggiornati. L'utente è responsabile della riservatezza delle proprie credenziali di accesso e di tutte le attività effettuate tramite il proprio account.</p>
+    <h2>3. Processo d'Acquisto</h2>
+    <ul>
+      <li>La conferma dell'ordine costituisce un impegno di acquisto vincolante</li>
+      <li>I prezzi indicati sono comprensivi di IVA salvo diversa indicazione</li>
+      <li>Hax-ISA si riserva il diritto di annullare ordini in caso di errori manifesti di prezzo o disponibilità</li>
+      <li>Il contratto si considera concluso al momento della conferma scritta via email da parte di Hax-ISA</li>
+    </ul>
+    <h2>4. Finanziamento</h2>
+    <p>Il finanziamento è erogato da istituti finanziari convenzionati. L'acconto minimo obbligatorio è il 10% del prezzo del veicolo. L'approvazione è soggetta a verifica del merito creditizio. Hax-ISA non è un intermediario finanziario e non garantisce l'approvazione del finanziamento.</p>
+    <h2>5. Diritto di Recesso</h2>
+    <p>Ai sensi del D.Lgs. 206/2005 (Codice del Consumo), il consumatore ha diritto di recedere dal contratto entro 14 giorni dalla consegna del veicolo, inviando comunicazione scritta a info@hax-isa.it. Il veicolo deve essere restituito nelle medesime condizioni di consegna.</p>
+    <h2>6. Responsabilità</h2>
+    <p>Hax-ISA non è responsabile per danni indiretti, perdita di profitti o danni consequenziali derivanti dall'uso del sito o dei servizi. La responsabilità massima di Hax-ISA è limitata al prezzo pagato per il veicolo.</p>
+    <h2>7. Legge Applicabile</h2>
+    <p>I presenti Termini sono regolati dalla legge italiana. Per qualsiasi controversia è competente il Foro di Milano.</p>
+    <div class="highlight-box"><p>📧 Per chiarimenti sui Termini di Servizio: <strong>legal@hax-isa.it</strong></p></div>
+      </div>
+    </section>
+  </main>
+  <footer id="main-footer" class="footer" role="contentinfo"></footer>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content"><div class="loader-logo">HAX-ISA</div><div class="loader-spinner"></div></div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/api.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/loader.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

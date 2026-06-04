@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a252f;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#2c3e50;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e74c3c;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#c0392b;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#F0C040;stop-opacity:1"/>
+      <stop offset="100%" style="stop-color:#D4A017;stop-opacity:1"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.4)"/>
+    </filter>
+  </defs>
+
+  <!-- Cercle de fond principal -->
+  <circle cx="60" cy="60" r="58" fill="url(#bgGrad)" filter="url(#shadow)"/>
+
+  <!-- Anneau extérieur doré -->
+  <circle cx="60" cy="60" r="58" fill="none" stroke="url(#goldGrad)" stroke-width="2.5"/>
+
+  <!-- Arc rouge décoratif haut -->
+  <path d="M 18 38 Q 60 10 102 38" fill="none" stroke="url(#redGrad)" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Sigle HAX en grand -->
+  <text x="60" y="56" text-anchor="middle" dominant-baseline="middle"
+        font-family="Arial Black, Arial, sans-serif" font-weight="900"
+        font-size="28" fill="white" letter-spacing="2">HAX</text>
+
+  <!-- Ligne dorée séparatrice -->
+  <rect x="22" y="63" width="76" height="2.5" rx="1.25" fill="url(#goldGrad)"/>
+
+  <!-- Texte ISA dessous -->
+  <text x="60" y="76" text-anchor="middle" dominant-baseline="middle"
+        font-family="Arial, sans-serif" font-weight="700"
+        font-size="11" fill="#D4A017" letter-spacing="5">ISA</text>
+
+  <!-- Texte circulaire bas -->
+  <path id="bottomArc" d="M 15 72 Q 60 108 105 72" fill="none"/>
+  <text font-family="Arial, sans-serif" font-size="7.5" fill="rgba(255,255,255,0.55)" letter-spacing="1.2">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+      INTERNATIONAL SALE OF AUTOMOBILES
+    </textPath>
+  </text>
+
+  <!-- Petits points décoratifs -->
+  <circle cx="18" cy="60" r="2.5" fill="url(#redGrad)"/>
+  <circle cx="102" cy="60" r="2.5" fill="url(#redGrad)"/>
+</svg>

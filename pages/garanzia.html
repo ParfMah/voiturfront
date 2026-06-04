@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Garanzia Hax-ISA — Ogni veicolo usato controllato a 100 punti da meccanici certificati. Il tuo acquisto è protetto."/>
+  <title>Garanzia — Hax-ISA</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/about.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <style>
+    .info-page { padding: 60px 0 100px; }
+    .info-page .container { max-width: 860px; }
+    .info-page h2 { font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-text-primary); margin: 40px 0 14px; padding-top: 10px; border-top: 2px solid var(--color-border); }
+    .info-page h2:first-of-type { border-top: none; margin-top: 0; }
+    .info-page h3 { font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--color-text-primary); margin: 24px 0 10px; }
+    .info-page p { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 14px; }
+    .info-page ul { padding-left: 22px; margin-bottom: 16px; }
+    .info-page ul li { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 6px; list-style: disc; }
+    .info-page ul li::marker { color: var(--color-primary); }
+    .info-page .highlight-box { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 18px 22px; margin: 20px 0; }
+    .info-page .highlight-box p { margin: 0; color: var(--color-text-primary); font-weight: var(--font-medium); }
+    .info-page .step-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+    .info-page .step-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 28px 22px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+    .info-page .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .info-page .step-card .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-primary); color: white; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .info-page .step-card .step-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .info-page .step-card h3 { font-size: var(--text-md); margin: 0 0 8px; }
+    .info-page .step-card p { font-size: var(--text-sm); margin: 0; }
+    .info-page .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+    .info-page .feature-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--color-bg-secondary); border-radius: var(--radius-lg); }
+    .info-page .feature-item .fi-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .info-page .feature-item h4 { font-size: var(--text-sm); font-weight: var(--font-bold); color: var(--color-text-primary); margin-bottom: 4px; }
+    .info-page .feature-item p { font-size: var(--text-sm); margin: 0; }
+    .info-page table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .info-page table th { background: var(--color-bg-secondary); padding: 12px 16px; text-align: left; font-size: var(--text-sm); font-weight: var(--font-semibold); border-bottom: 2px solid var(--color-border); }
+    .info-page table td { padding: 12px 16px; font-size: var(--text-sm); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-light); }
+    .info-page .cta-box { background: var(--gradient-dark); color: white; border-radius: var(--radius-2xl); padding: 40px; text-align: center; margin-top: 50px; }
+    .info-page .cta-box h3 { font-size: var(--text-2xl); font-weight: var(--font-bold); margin-bottom: 12px; color: white; }
+    .info-page .cta-box p { color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    @media(max-width:768px) { .info-page .step-grid { grid-template-columns: 1fr; } .info-page .feature-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-garanzia" data-page="garanzia">
+  <header id="main-header" class="header">
+    <nav id="main-nav" class="navbar" role="navigation" aria-label="Navigazione principale"></nav>
+  </header>
+  <main id="main-content">
+    <section class="page-banner page-banner--about" aria-label="Garanzia">
+      <div class="page-banner__content">
+        <h1 class="page-banner__title">Garanzia</h1>
+        <p class="page-banner__subtitle">La tua serenità è la nostra priorità assoluta</p>
+      </div>
+    </section>
+    <section class="info-page">
+      <div class="container">
+        <h2>Controllo a 100 Punti</h2>
+    <p>Ogni veicolo usato nel nostro catalogo viene sottoposto a un rigoroso controllo tecnico di 100 punti effettuato da meccanici certificati. Controlliamo motore, trasmissione, freni, sospensioni, carrozzeria, interni ed elettronica.</p>
+    <div class="feature-grid">
+      <div class="feature-item"><div class="fi-icon">🔧</div><div><h4>Meccanica</h4><p>Motore, cambio, differenziale, freni, sospensioni e sterzo controllati al banco prova.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">🎨</div><div><h4>Carrozzeria</h4><p>Controllo spessimetrico per rilevare eventuali rifacimenti. Storia incidenti verificata.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">💡</div><div><h4>Elettronica</h4><p>Diagnosi computerizzata di tutti i sistemi elettronici. Nessuna spia nascosta.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">📋</div><div><h4>Documentazione</h4><p>Chilometraggio certificato, storico tagliandi verificato, provenienza accertata.</p></div></div>
+    </div>
+    <h2>Garanzia Inclusa</h2>
+    <table>
+      <thead><tr><th>Tipo Veicolo</th><th>Durata Garanzia</th><th>Cosa Copre</th></tr></thead>
+      <tbody>
+        <tr><td>Auto Nuova</td><td>Garanzia ufficiale del costruttore (min. 2 anni)</td><td>Difetti di fabbricazione, parti meccaniche ed elettroniche</td></tr>
+        <tr><td>Auto Usata &lt; 3 anni</td><td>12 mesi Hax-ISA + estendibile</td><td>Motore, cambio, trasmissione, freni, elettronica</td></tr>
+        <tr><td>Auto Usata 3–7 anni</td><td>6 mesi Hax-ISA</td><td>Motore, cambio, parti meccaniche principali</td></tr>
+      </tbody>
+    </table>
+    <h2>Soddisfatti o Rimborsati — 7 Giorni</h2>
+    <div class="highlight-box"><p>🔄 Hai 7 giorni di tempo dal ricevimento del veicolo per restituirlo senza spese, se non corrisponde a quanto descritto. Nessuna domanda, rimborso completo garantito.</p></div>
+    <h2>Assistenza Post-Vendita</h2>
+    <p>Il nostro team di assistenza è disponibile lunedì–venerdì dalle 9:00 alle 18:00 per qualsiasi necessità post-acquisto. Risolviamo ogni problema in modo rapido e professionale.</p>
+    <div class="cta-box"><h3>Acquista con Fiducia</h3><p>Ogni veicolo Hax-ISA è garantito e verificato. La tua tranquillità è il nostro impegno.</p><a href="catalogue.html" class="btn btn--gold btn--lg">Scopri i Veicoli →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer id="main-footer" class="footer" role="contentinfo"></footer>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content"><div class="loader-logo">HAX-ISA</div><div class="loader-spinner"></div></div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/api.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/loader.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

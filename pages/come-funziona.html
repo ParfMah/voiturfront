@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Come funziona Hax-ISA — Scegli il veicolo, finanzia online in 5 minuti, ricevi a domicilio. Acquistare un'auto non è mai stato così semplice."/>
+  <title>Come Funziona — Hax-ISA</title>
+  <link rel="stylesheet" href="../css/reset.css" />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/navbar.css" />
+  <link rel="stylesheet" href="../css/about.css" />
+  <link rel="stylesheet" href="../css/footer.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml" />
+  <style>
+    .info-page { padding: 60px 0 100px; }
+    .info-page .container { max-width: 860px; }
+    .info-page h2 { font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--color-text-primary); margin: 40px 0 14px; padding-top: 10px; border-top: 2px solid var(--color-border); }
+    .info-page h2:first-of-type { border-top: none; margin-top: 0; }
+    .info-page h3 { font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--color-text-primary); margin: 24px 0 10px; }
+    .info-page p { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 14px; }
+    .info-page ul { padding-left: 22px; margin-bottom: 16px; }
+    .info-page ul li { color: var(--color-text-secondary); line-height: 1.8; margin-bottom: 6px; list-style: disc; }
+    .info-page ul li::marker { color: var(--color-primary); }
+    .info-page .highlight-box { background: var(--color-primary-bg); border-left: 4px solid var(--color-primary); border-radius: 0 var(--radius-md) var(--radius-md) 0; padding: 18px 22px; margin: 20px 0; }
+    .info-page .highlight-box p { margin: 0; color: var(--color-text-primary); font-weight: var(--font-medium); }
+    .info-page .step-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin: 32px 0; }
+    .info-page .step-card { background: var(--color-white); border: 1px solid var(--color-border); border-radius: var(--radius-xl); padding: 28px 22px; text-align: center; box-shadow: var(--shadow-sm); transition: transform .2s, box-shadow .2s; }
+    .info-page .step-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .info-page .step-card .step-num { width: 48px; height: 48px; border-radius: 50%; background: var(--gradient-primary); color: white; font-size: 20px; font-weight: 900; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+    .info-page .step-card .step-icon { font-size: 2.2rem; margin-bottom: 12px; }
+    .info-page .step-card h3 { font-size: var(--text-md); margin: 0 0 8px; }
+    .info-page .step-card p { font-size: var(--text-sm); margin: 0; }
+    .info-page .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+    .info-page .feature-item { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: var(--color-bg-secondary); border-radius: var(--radius-lg); }
+    .info-page .feature-item .fi-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .info-page .feature-item h4 { font-size: var(--text-sm); font-weight: var(--font-bold); color: var(--color-text-primary); margin-bottom: 4px; }
+    .info-page .feature-item p { font-size: var(--text-sm); margin: 0; }
+    .info-page table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    .info-page table th { background: var(--color-bg-secondary); padding: 12px 16px; text-align: left; font-size: var(--text-sm); font-weight: var(--font-semibold); border-bottom: 2px solid var(--color-border); }
+    .info-page table td { padding: 12px 16px; font-size: var(--text-sm); color: var(--color-text-secondary); border-bottom: 1px solid var(--color-border-light); }
+    .info-page .cta-box { background: var(--gradient-dark); color: white; border-radius: var(--radius-2xl); padding: 40px; text-align: center; margin-top: 50px; }
+    .info-page .cta-box h3 { font-size: var(--text-2xl); font-weight: var(--font-bold); margin-bottom: 12px; color: white; }
+    .info-page .cta-box p { color: rgba(255,255,255,.7); margin-bottom: 24px; }
+    @media(max-width:768px) { .info-page .step-grid { grid-template-columns: 1fr; } .info-page .feature-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="page-come-funziona" data-page="come-funziona">
+  <header id="main-header" class="header">
+    <nav id="main-nav" class="navbar" role="navigation" aria-label="Navigazione principale"></nav>
+  </header>
+  <main id="main-content">
+    <section class="page-banner page-banner--about" aria-label="Come Funziona">
+      <div class="page-banner__content">
+        <h1 class="page-banner__title">Come Funziona</h1>
+        <p class="page-banner__subtitle">Acquistare la tua auto non è mai stato così semplice</p>
+      </div>
+    </section>
+    <section class="info-page">
+      <div class="container">
+        <div class="step-grid">
+      <div class="step-card"><div class="step-num">1</div><div class="step-icon">🔍</div><h3>Cerca il tuo Veicolo</h3><p>Sfoglia il nostro catalogo di oltre 1.200 veicoli. Filtra per marca, prezzo, alimentazione e molto altro.</p></div>
+      <div class="step-card"><div class="step-num">2</div><div class="step-icon">💳</div><h3>Scegli come Pagare</h3><p>Acquisto in contanti oppure finanziamento rateale con tassi dal 2%. Simula la tua rata in tempo reale.</p></div>
+      <div class="step-card"><div class="step-num">3</div><div class="step-icon">📋</div><h3>Inserisci i tuoi Dati</h3><p>Compila il modulo con i tuoi dati personali. Bastano 5 minuti. Nessuna burocrazia complicata.</p></div>
+      <div class="step-card"><div class="step-num">4</div><div class="step-icon">✅</div><h3>Conferma l'Ordine</h3><p>Rivedi il riepilogo completo, accetta le condizioni e conferma l'ordine con un semplice clic.</p></div>
+      <div class="step-card"><div class="step-num">5</div><div class="step-icon">📞</div><h3>Veniamo a Contattarti</h3><p>Il nostro team ti chiama entro 24 ore lavorative per confermare tutti i dettagli del tuo ordine.</p></div>
+      <div class="step-card"><div class="step-num">6</div><div class="step-icon">🚗</div><h3>Consegna a Domicilio</h3><p>Il tuo veicolo viene consegnato direttamente a casa tua, in tutta Europa, entro 5–10 giorni lavorativi.</p></div>
+    </div>
+    <h2>Perché Scegliere Hax-ISA?</h2>
+    <div class="feature-grid">
+      <div class="feature-item"><div class="fi-icon">🛡️</div><div><h4>100% Sicuro</h4><p>Ogni transazione è protetta da crittografia SSL. I tuoi dati non vengono mai condivisi con terzi.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">💰</div><div><h4>Prezzi Trasparenti</h4><p>Il prezzo che vedi è quello che paghi. Nessun costo nascosto, nessuna sorpresa al momento della firma.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">🔍</div><div><h4>Veicoli Verificati</h4><p>Ogni auto usata viene sottoposta a un controllo tecnico di 100 punti prima di essere inserita nel catalogo.</p></div></div>
+      <div class="feature-item"><div class="fi-icon">📱</div><div><h4>Tutto Online</h4><p>Dall'acquisto alla consegna, tutto avviene online. Non devi mai venire fisicamente in sede.</p></div></div>
+    </div>
+    <div class="cta-box">
+      <h3>Pronto a Trovare la tua Auto?</h3>
+      <p>Scopri il nostro catalogo di oltre 1.200 veicoli selezionati.</p>
+      <a href="catalogue.html" class="btn btn--gold btn--lg">Sfoglia il Catalogo →</a>
+    </div>
+      </div>
+    </section>
+  </main>
+  <footer id="main-footer" class="footer" role="contentinfo"></footer>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-content"><div class="loader-logo">HAX-ISA</div><div class="loader-spinner"></div></div>
+  </div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="modal-container" class="modal-container" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <script src="../js/config.js"></script>
+  <script src="../js/utils/helpers.js"></script>
+  <script src="../js/utils/api.js"></script>
+  <script src="../js/utils/storage.js"></script>
+  <script src="../js/components/navbar.js"></script>
+  <script src="../js/components/footer.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/components/loader.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
